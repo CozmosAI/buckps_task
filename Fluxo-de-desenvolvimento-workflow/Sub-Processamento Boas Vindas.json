@@ -1,0 +1,606 @@
+{
+  "createdAt": "2025-11-12T02:46:04.060Z",
+  "updatedAt": "2025-11-19T03:25:34.000Z",
+  "id": "BIh3XoXasuJeixB5",
+  "name": "Sub-Processamento Boas Vindas",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "b5072f94-4c6a-42e8-b451-94592c32eb73",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        48,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://task-dev-01-evolution-api.8ypyjm.easypanel.host/message/sendText/{{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"instance\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"apikey\"] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $node[\"When Executed by Another Workflow\"].json.body.data.participants[0] }}"
+            },
+            {
+              "name": "text",
+              "value": "=Opa, passando pra dar as boas-vindas à comunidade! Se precisar de algo ou tiver qualquer dúvida, é só chamar aqui. Tamo junto! 🚀"
+            }
+          ]
+        },
+        "options": {
+          "allowUnauthorizedCerts": true,
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "id": "9fbfb89e-bbd7-4072-8b0f-e2452395a1ba",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        864,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        704,
+        352
+      ],
+      "id": "24d3c327-0142-4ffb-8741-817fa08dd630",
+      "name": "Wait1",
+      "webhookId": "f9929608-0400-482b-9833-fb893a470967"
+    },
+    {
+      "parameters": {
+        "content": "## boas vindas",
+        "height": 560,
+        "width": 1264
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5d5b1d01-cf1b-4609-a2f0-04311a5c543b",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"id\"] }}",
+                    "rightValue": "120363401765944121@g.us",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "f5a75c4f-9e0d-430a-937e-e4ae2fec115f"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SUL"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "633a67f8-6171-444d-8f6d-afcd580bd9ab",
+                    "leftValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"id\"] }}",
+                    "rightValue": " 120363418160695233@g.us",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NORTE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "91eb85c2-8a6a-4ae6-b7f0-03cdf721cfd6",
+                    "leftValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"id\"] }}",
+                    "rightValue": " 120363416515904865@g.us",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CENTRO-OESTE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ecd36c75-50b7-4802-a0e8-9dcfa8147c4c",
+                    "leftValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"id\"] }}",
+                    "rightValue": " 120363418830060480@g.us",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SUDESTE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "47d76c7c-f691-494d-a132-97701d76ce3a",
+                    "leftValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"id\"] }}",
+                    "rightValue": "120363398046340733@g.us",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NORDESTE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "526fc768-c242-4dec-b36c-63840487a4f0",
+                    "leftValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"id\"] }}",
+                    "rightValue": "120363418203218339@g.us",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "EXECUTIVAS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "16cf7212-49bd-4db0-83f0-deb1e5829a8e",
+                    "leftValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"id\"] }}",
+                    "rightValue": "120363419724399838@g.us",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ALERTAS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3cb036c3-0eed-4c1d-bd12-99be4719aab8",
+                    "leftValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"id\"] }}",
+                    "rightValue": "120363419629533355@g.us",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "GRATIS"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "319cb247-94b6-4367-8843-3ba3d0fbd747",
+                    "leftValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"id\"] }}",
+                    "rightValue": "120363417856081664@g.us",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "COMUNIDADE "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        320,
+        112
+      ],
+      "id": "1689c4ef-2332-4fdd-b475-bd5320c1e7b5",
+      "name": "Switch4"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "grupos",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id_gp",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"id\"] }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "boas vindas",
+              "fieldValue": "1"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        352
+      ],
+      "id": "64f52463-5c92-424a-9b52-9c50fff16bd0",
+      "name": "Supabase8",
+      "credentials": {
+        "supabaseApi": {
+          "id": "aDsDtNx5ku7Bia65",
+          "name": "Supabase - Task"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "grupos",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id_gp",
+              "keyValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"id\"] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        704,
+        128
+      ],
+      "id": "c4850c10-ac0a-48af-9f0a-68ffafec9b07",
+      "name": "Supabase9",
+      "credentials": {
+        "supabaseApi": {
+          "id": "aDsDtNx5ku7Bia65",
+          "name": "Supabase - Task"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fec4aa40-f3f7-4828-9718-4feeeac77729",
+              "leftValue": "={{ $item(\"0\").$node[\"Supabase9\"].json[\"boas vindas\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        864,
+        128
+      ],
+      "id": "03faa725-1024-4014-965a-f306be3b5dd2",
+      "name": "If9"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        128
+      ],
+      "id": "1f381c2b-9c10-4fa4-9f6a-f063e8b94e3b",
+      "name": "No Operation, do nothing6"
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Switch4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Supabase8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch4": {
+      "main": [
+        [
+          {
+            "node": "Supabase9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supabase9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supabase9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supabase9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supabase9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supabase9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supabase9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supabase9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supabase9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase9": {
+      "main": [
+        [
+          {
+            "node": "If9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If9": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "035a4d2c-fc4c-4ebd-bfd2-bd2ab3a1d8eb",
+  "triggerCount": 0,
+  "tags": [],
+  "shared": [
+    {
+      "createdAt": "2025-11-12T02:46:04.065Z",
+      "updatedAt": "2025-11-12T02:46:04.065Z",
+      "role": "workflow:owner",
+      "workflowId": "BIh3XoXasuJeixB5",
+      "projectId": "iFAkLNYTWjS24GpT",
+      "project": {
+        "createdAt": "2025-11-11T21:36:23.632Z",
+        "updatedAt": "2025-11-11T21:37:31.316Z",
+        "id": "iFAkLNYTWjS24GpT",
+        "name": "Luiz M <suportetaskai@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null
+      }
+    }
+  ]
+}

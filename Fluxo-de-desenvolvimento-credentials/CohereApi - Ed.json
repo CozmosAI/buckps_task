@@ -1,0 +1,11 @@
+{
+  "createdAt": "2025-11-12T03:09:10.546Z",
+  "updatedAt": "2025-11-12T03:09:10.545Z",
+  "id": "m92zZOYQ5DcA9fnu",
+  "name": "CohereApi - Ed",
+  "data": {
+    "apiKey": "39YsjUTU0HcSpk1IPoKdz26OMTGJW4MFzqNrriee"
+  },
+  "type": "cohereApi",
+  "isManaged": false
+}

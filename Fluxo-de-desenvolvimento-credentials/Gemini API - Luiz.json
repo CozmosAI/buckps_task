@@ -1,0 +1,11 @@
+{
+  "createdAt": "2025-11-12T02:19:08.616Z",
+  "updatedAt": "2025-11-12T02:19:08.614Z",
+  "id": "8ratfVcEoEpJDtox",
+  "name": "Gemini API - Luiz",
+  "data": {
+    "apiKey": "AIzaSyD2hhuFqmVl9P0CAHB5R8n91WXrpMHLHKI"
+  },
+  "type": "googlePalmApi",
+  "isManaged": false
+}

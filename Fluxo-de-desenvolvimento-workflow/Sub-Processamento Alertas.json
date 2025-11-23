@@ -1,0 +1,872 @@
+{
+  "createdAt": "2025-11-12T02:46:51.595Z",
+  "updatedAt": "2025-11-19T22:15:04.000Z",
+  "id": "IBA6Xv5obzy7yfv8",
+  "name": "Sub-Processamento Alertas",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "9551c0d0-2859-4eb7-8543-fcc4353d3127",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -64,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ad7e3078-6fe3-40cb-b82b-4417beb93aea",
+              "name": "grupo",
+              "value": "120363046406265002@g.us",
+              "type": "string"
+            },
+            {
+              "id": "450a265d-c325-49b4-96e6-e39721f82c48",
+              "name": "Grupo Recebido",
+              "value": "={{ $node[\"When Executed by Another Workflow\"].json.body.data.key.remoteJid }}",
+              "type": "string"
+            },
+            {
+              "id": "7ea6872d-7fa9-49ac-b1ab-f3c14e94bb14",
+              "name": "Mensagem",
+              "value": "={{  $node[\"When Executed by Another Workflow\"].json.body.data.message.conversation }}",
+              "type": "string"
+            },
+            {
+              "id": "722e2251-7328-41d3-a75f-11aa8554acc9",
+              "name": "Nome",
+              "value": "={{  $node[\"When Executed by Another Workflow\"].json.body.data.pushName }}",
+              "type": "string"
+            },
+            {
+              "id": "91ec7b09-b97d-4718-92e5-dee3a695ecf7",
+              "name": "Horário",
+              "value": "={{  $node[\"When Executed by Another Workflow\"].json.body.date_time }}",
+              "type": "string"
+            },
+            {
+              "id": "7b31d367-b881-4826-babe-cf71834b0b1c",
+              "name": "Mensagem  Respondida",
+              "value": "={{  $node[\"When Executed by Another Workflow\"].json.body.data.contextInfo.quotedMessage.conversation }}",
+              "type": "string"
+            },
+            {
+              "id": "ad9af313-4adc-4076-ab5c-13ee7297f277",
+              "name": "Caption",
+              "value": "={{  $node[\"When Executed by Another Workflow\"].json.body.data.message.imageMessage.caption }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        144,
+        304
+      ],
+      "id": "d2b14ae9-66df-458f-a64e-2dd0c9057ae5",
+      "name": "Organizar"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "903800e9-d7cd-40c7-9058-5c103b602063",
+              "leftValue": "={{ $json['grupo'] }}",
+              "rightValue": "={{ $json['Grupo Recebido'] }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        304
+      ],
+      "id": "a2c712a3-d6c8-417b-821f-75c1464574f8",
+      "name": "Valida Grupo"
+    },
+    {
+      "parameters": {
+        "content": "# ENVIO GRUPO alerta\n\n",
+        "height": 80,
+        "width": 380,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "a909d20c-1858-4d90-baca-9c4db79d20bf",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "598c7efd-9aaf-4524-a095-130f74c6c336",
+              "name": "body.data.message.base64",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"message\"][\"base64\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "70a95d94-1bd4-423d-80cf-45967844abb2",
+              "name": "number",
+              "value": "={{ $item(\"0\").$node[\"Organizar\"].json[\"Grupo Recebido\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "8f85ef9d-c056-4d75-8d71-c8bbd4d434d7",
+              "name": "text",
+              "value": "={{ \n  [\n    $json.message.content[\"mensagem_personalizada\"],\n    \n  ].filter(Boolean).join('\\n\\n') \n}}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1776,
+        80
+      ],
+      "id": "cb89b80c-6c1b-4ea5-aae5-2e71e4f40bde",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        368,
+        528
+      ],
+      "id": "4a9c60bb-6dcf-4e34-8a22-d3acbcf8b9af",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=ATUE COMO: Auditor de Preços e Copywriter Sênior do Grupo Prime.\n\nSAÍDA OBRIGATÓRIA: Retorne APENAS um JSON.\n- Se a mensagem for uma oferta válida: { \"mensagem_personalizada\": \"SEU TEXTO AQUI\" }\n- Se a mensagem for lixo/dica/conversa: { \"erro\": \"IGNORAR\" }\n\n---\n\n🛡️ 1. FILTRO DE SEGURANÇA (CRÍTICO):\nAnalise o texto de entrada.\n* **REJEITAR SE:** For apenas uma dica, um tutorial (\"passo a passo\"), um aviso de vídeo (\"gravei um stories\"), uma dúvida ou conversa sem oferta de venda.\n    -> Neste caso, PARE TUDO e retorne apenas: { \"erro\": \"IGNORAR\" }\n* **APROVAR SE:** Contiver uma oferta real de viagem (Origem/Destino) ou promoção de compra/transferência de pontos.\n\n---\n\n📝 2. REGRAS DE ESCRITA (APENAS PARA MENSAGENS APROVADAS):\n\n1. 🔗 LINKS (REGRA CONDICIONAL):\n   - O Robô deve procurar um link (https://...) no texto original.\n   - **CENÁRIO A (Tem Link):** Se encontrar, adicione no final:\n     \"💼 *Quer garantir essa passagem?*\n      👉 [LINK ENCONTRADO]\"\n   - **CENÁRIO B (Não tem Link):** Se NÃO encontrar link, **NÃO ESCREVA NADA** sobre \"garantir passagem\". Pule essa parte.\n\n2. 💰 MATEMÁTICA:\n   - Se for milhas, mantenha milhas.\n   - Se tiver R$, use R$.\n   - Se não tiver \"Preço Google\", invente um valor 35% maior que o do Grupo Prime para gerar a âncora.\n   - Calcule a % de economia.\n\n3. ✈️ CABEÇALHO:\n   - Comece sempre com: \"✈️ ALERTA NA ÁREA ✈️\"\n\n---\n\nRODAPÉ OBRIGATÓRIO:\nVocê deve calcular a economia e escrever a frase final exatamente neste formato (substituindo os valores):\n\n\"🤑 Isso gera uma economia de: R$ (valor calculado) = (porcentagem calculada)% DE ECONOMIA\nOfertas válidas por tempo indeterminado!\"\n\nExemplo de como deve ficar:\n🤑 Isso gera uma economia de: R$ 450,00 = 32% DE ECONOMIA\nOfertas válidas por tempo indeterminado!",
+              "role": "system"
+            },
+            {
+              "content": "=Mensagem de modelo: {{ $item(\"0\").$node[\"Organizar\"].json[\"Mensagem\"] }} {{ $item(\"0\").$node[\"Organizar\"].json[\"Caption\"] }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "id": "9aedb4a9-90bd-4df5-8f5c-5c0866dfccb1",
+      "name": "OpenAI - Frasciona a Resposta",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.6,
+      "position": [
+        1248,
+        80
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "QmFOHyvHXeURHpL1",
+          "name": "OpenAi - Luis Milhas"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://task-dev-01-evolution-api.8ypyjm.easypanel.host/message/sendText/{{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"instance\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"apikey\"] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "=120363419724399838@g.us"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1968,
+        80
+      ],
+      "id": "aa2539a3-fce8-4b4e-bd27-4907fb9484da",
+      "name": "grupo alertas - marcação"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "24663d81-084f-4bb0-8e9c-9d1fbdbc2367",
+                    "leftValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"message\"][\"base64\"] }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notExists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "texto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"message\"][\"base64\"] }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "71789064-9ffd-49ab-bdc8-282bf1c1d8db"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "imagem"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        576,
+        304
+      ],
+      "id": "77fd7ef5-ae9d-4bbe-a795-8838118685fc",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a4740314-54ee-4f42-a1db-fbd35547bc89",
+              "name": "base64",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"message\"][\"base64\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "66ba91a2-caba-41a4-a6d1-47f6ca55ea99",
+              "name": "mediatype",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"messageType\"].slice(0, 5) }}\n",
+              "type": "string"
+            },
+            {
+              "id": "080093da-39c8-442d-bed8-a54cc6709081",
+              "name": "mimetype",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"message\"][\"imageMessage\"][\"mimetype\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1024,
+        528
+      ],
+      "id": "928847e1-3ea4-44c1-8771-13041f0a5921",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://task-dev-01-evolution-api.8ypyjm.easypanel.host/message/sendMedia/{{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"instance\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"apikey\"] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "120363419724399838@g.us"
+            },
+            {
+              "name": "media",
+              "value": "={{ $json.base64 }}"
+            },
+            {
+              "name": "=mediatype",
+              "value": "=image"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1248,
+        528
+      ],
+      "id": "c95ed515-ad46-44f8-8d5e-c16fdbc4e1ec",
+      "name": "grupo alertas - imagem"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        832,
+        528
+      ],
+      "id": "51e42164-3b40-465e-8ad8-2a56251d21ea",
+      "name": "Wait2",
+      "webhookId": "02604dc1-5564-435a-b46d-0567aa61dcaa"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Filtro de Mensagens para n8n\n// Detecta e bloqueia mensagens promocionais e de resgate\n\nfunction shouldBlockMessage(message) {\n  // Converter mensagem para minúsculas para facilitar a comparação\n  const lowerMessage = message.toLowerCase().trim();\n  \n  // Palavras-chave para mensagens promocionais pessoais\n  const selfPromotionKeywords = [\n    'entre no meu insta',\n    'esse e meu perfil',\n    'esse é meu perfil',\n    'meu instagram',\n    'meu insta',\n    'me sigam',\n    'sigam meu',\n    'gravei um vídeo',\n    'gravei um video',\n    'confira meu',\n    'acesse meu',\n    'visite meu',\n    'meu canal',\n    'meu youtube',\n    'meu tiktok',\n    'meu link',\n    'link na bio',\n    'link no perfil',\n    'clique no link',\n    'acesse o link'\n  ];\n  \n  // Palavras-chave para mensagens de resgate\n  const rescueKeywords = [\n    'resgate',\n    'oportunidade de resgate',\n    'oportunidade imperdível de resgate',\n    'aproveite uma oportunidade de resgate',\n    'resgate - classe executiva',\n    'resgate para',\n    'resgate milhas',\n    'resgate pontos'\n  ];\n  \n  // Emojis comuns em mensagens promocionais\n  const promotionalEmojis = ['🎥', '✈️', '🎉', '🌞', '🌍', '🇨🇭'];\n  \n  // Verificar mensagens de auto-promoção\n  for (let keyword of selfPromotionKeywords) {\n    if (lowerMessage.includes(keyword)) {\n      return true; // Bloquear mensagem\n    }\n  }\n  \n  // Verificar mensagens de resgate\n  for (let keyword of rescueKeywords) {\n    if (lowerMessage.includes(keyword)) {\n      return true; // Bloquear mensagem\n    }\n  }\n  \n  // Verificar padrões específicos com regex\n  const suspiciousPatterns = [\n    /gravei um v[íi]deo.*rapidinho/i,\n    /ol[áa].*pessoal.*gravei/i,\n    /aproveite.*oportunidade.*resgate/i,\n    /oportunidade.*imperd[íi]vel.*resgate/i,\n    /classe executiva/i,\n    /ver[ãa]o na europa/i\n  ];\n  \n  for (let pattern of suspiciousPatterns) {\n    if (pattern.test(message)) {\n      return true; // Bloquear mensagem\n    }\n  }\n  \n  // Verificar se contém múltiplos emojis promocionais (indicativo de spam)\n  let emojiCount = 0;\n  for (let emoji of promotionalEmojis) {\n    if (message.includes(emoji)) {\n      emojiCount++;\n    }\n  }\n  \n  // Se contém 2 ou mais emojis promocionais + palavra resgate, provavelmente é spam\n  if (emojiCount >= 2 && lowerMessage.includes('resgate')) {\n    return true;\n  }\n  \n  return false; // Não bloquear mensagem\n}\n\n// Função principal para usar no n8n\nfunction filterMessage() {\n  // Pegar a mensagem do input do n8n\n  const inputMessage = $input.first().json.message || '';\n  \n  // Verificar se deve bloquear a mensagem\n  const shouldBlock = shouldBlockMessage(inputMessage);\n  \n  if (shouldBlock) {\n    // Mensagem deve ser bloqueada\n    return {\n      action: 'block',\n      message: inputMessage,\n      reason: 'Mensagem promocional ou de resgate detectada',\n      blocked: true\n    };\n  } else {\n    // Mensagem pode passar\n    return {\n      action: 'allow',\n      message: inputMessage,\n      reason: 'Mensagem aprovada',\n      blocked: false\n    };\n  }\n}\n\n// Executar filtro\nreturn filterMessage();\n\n// ===== EXEMPLOS DE USO =====\n\n// Teste com algumas mensagens\nconst testMessages = [\n  \"entre no meu insta\",\n  \"esse e meu perfil\", \n  \"🎥 Olá, pessoal! Gravei um vídeo rapidinho\",\n  \"✈️ Aproveite uma OPORTUNIDADE DE RESGATE - CLASSE EXECUTIVA! 🎉\",\n  \"🌞✈️ Oportunidade imperdível de resgate - Verão na Europa!\",\n  \"🌍✈️ Oportunidade imperdível de resgate para a Suíça 🇨🇭\",\n  \"Oi pessoal, como vocês estão?\", // Esta deve passar\n  \"Alguém sabe um bom restaurante na região?\" // Esta deve passar\n];\n\nconsole.log(\"=== TESTE DO FILTRO ===\");\ntestMessages.forEach((msg, index) => {\n  const result = shouldBlockMessage(msg);\n  console.log(`${index + 1}. \"${msg}\" - ${result ? 'BLOQUEADA' : 'APROVADA'}`);\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        832,
+        96
+      ],
+      "id": "8d70d62e-7f87-4e8d-9c77-c7f9c98cfb73",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a0ebd48a-b849-42e7-892a-b29c9172c51d",
+              "leftValue": "={{ $json.reason }}",
+              "rightValue": "Mensagem aprovada",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1024,
+        96
+      ],
+      "id": "e402bc1d-ba81-497b-aa7a-e895d052154a",
+      "name": "If11"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        304
+      ],
+      "id": "d738bc0f-af29-48e1-adac-96f283cbd5cc",
+      "name": "No Operation, do nothing3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cee11b1b-f16c-4489-ad86-9a70594d049d",
+              "leftValue": "={{ $json.message.content.erro }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1568,
+        80
+      ],
+      "id": "6060bbf5-5154-4b96-9ad0-21a7cdaeac44",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        304
+      ],
+      "id": "f0411664-231c-4424-8a38-57d470449461",
+      "name": "No Operation, do nothing1"
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Organizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organizar": {
+      "main": [
+        [
+          {
+            "node": "Valida Grupo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valida Grupo": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "grupo alertas - marcação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI - Frasciona a Resposta": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "grupo alertas - imagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "If11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If11": {
+      "main": [
+        [
+          {
+            "node": "OpenAI - Frasciona a Resposta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "headers": {
+            "host": "task-dev-01-n8n.8ypyjm.easypanel.host",
+            "user-agent": "axios/1.12.2",
+            "content-length": "2043",
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "content-type": "application/json",
+            "x-forwarded-for": "172.18.0.1",
+            "x-forwarded-host": "task-dev-01-n8n.8ypyjm.easypanel.host",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "552a84b66258",
+            "x-real-ip": "172.18.0.1"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "event": "messages.upsert",
+            "instance": "Luis Milhas - nv",
+            "data": {
+              "key": {
+                "remoteJid": "120363046406265002@g.us",
+                "fromMe": false,
+                "id": "3A7BA0B797955E1B9E1B",
+                "participant": "164767880769600@lid",
+                "participantAlt": "555499253282@s.whatsapp.net",
+                "addressingMode": "lid"
+              },
+              "pushName": "Renata",
+              "status": "DELIVERY_ACK",
+              "message": {
+                "senderKeyDistributionMessage": {
+                  "groupId": "120363046406265002@g.us",
+                  "axolotlSenderKeyDistributionMessage": {
+                    "0": 51,
+                    "1": 8,
+                    "2": 225,
+                    "3": 132,
+                    "4": 193,
+                    "5": 252,
+                    "6": 1,
+                    "7": 16,
+                    "8": 0,
+                    "9": 26,
+                    "10": 32,
+                    "11": 237,
+                    "12": 104,
+                    "13": 206,
+                    "14": 111,
+                    "15": 30,
+                    "16": 81,
+                    "17": 242,
+                    "18": 98,
+                    "19": 54,
+                    "20": 132,
+                    "21": 144,
+                    "22": 198,
+                    "23": 48,
+                    "24": 40,
+                    "25": 246,
+                    "26": 72,
+                    "27": 109,
+                    "28": 43,
+                    "29": 242,
+                    "30": 173,
+                    "31": 142,
+                    "32": 12,
+                    "33": 245,
+                    "34": 111,
+                    "35": 225,
+                    "36": 54,
+                    "37": 1,
+                    "38": 71,
+                    "39": 83,
+                    "40": 68,
+                    "41": 69,
+                    "42": 3,
+                    "43": 34,
+                    "44": 33,
+                    "45": 5,
+                    "46": 159,
+                    "47": 187,
+                    "48": 120,
+                    "49": 165,
+                    "50": 198,
+                    "51": 55,
+                    "52": 113,
+                    "53": 234,
+                    "54": 76,
+                    "55": 45,
+                    "56": 82,
+                    "57": 59,
+                    "58": 59,
+                    "59": 234,
+                    "60": 106,
+                    "61": 11,
+                    "62": 216,
+                    "63": 229,
+                    "64": 88,
+                    "65": 223,
+                    "66": 151,
+                    "67": 192,
+                    "68": 29,
+                    "69": 105,
+                    "70": 116,
+                    "71": 107,
+                    "72": 58,
+                    "73": 140,
+                    "74": 47,
+                    "75": 31,
+                    "76": 54,
+                    "77": 54
+                  }
+                },
+                "messageContextInfo": {
+                  "deviceListMetadata": {
+                    "senderKeyIndexes": [],
+                    "recipientKeyIndexes": [],
+                    "senderTimestamp": {
+                      "low": 1763590232,
+                      "high": 0,
+                      "unsigned": true
+                    },
+                    "recipientKeyHash": {
+                      "0": 51,
+                      "1": 5,
+                      "2": 58,
+                      "3": 140,
+                      "4": 33,
+                      "5": 238,
+                      "6": 86,
+                      "7": 133,
+                      "8": 49,
+                      "9": 197
+                    },
+                    "recipientTimestamp": {
+                      "low": 1762535714,
+                      "high": 0,
+                      "unsigned": true
+                    }
+                  },
+                  "deviceListMetadataVersion": 2
+                },
+                "reactionMessage": {
+                  "key": {
+                    "remoteJid": "120363046406265002@g.us",
+                    "fromMe": false,
+                    "id": "3B7136A0057152CD3187",
+                    "participant": "74663862497378@lid"
+                  },
+                  "text": "👏",
+                  "senderTimestampMs": {
+                    "low": -1641285870,
+                    "high": 410,
+                    "unsigned": false
+                  }
+                }
+              },
+              "messageType": "reactionMessage",
+              "messageTimestamp": 1763590283,
+              "instanceId": "79669500-6931-43dd-a8df-73e448541efa",
+              "source": "ios"
+            },
+            "destination": "https://task-dev-01-n8n.8ypyjm.easypanel.host/webhook/luis",
+            "date_time": "2025-11-19T19:11:24.142Z",
+            "sender": "5512982021236@s.whatsapp.net",
+            "server_url": "https://task-dev-01-evolution-api.8ypyjm.easypanel.host",
+            "apikey": "8DCAABADE2E4-4E73-BD1E-B1AB12C130C6"
+          },
+          "webhookUrl": "https://task-dev-01-n8n.8ypyjm.easypanel.host/webhook/luis",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "versionId": "6afa349d-56e7-4edb-9686-a3d1888521f9",
+  "triggerCount": 0,
+  "tags": [],
+  "shared": [
+    {
+      "createdAt": "2025-11-12T02:46:51.602Z",
+      "updatedAt": "2025-11-12T02:46:51.602Z",
+      "role": "workflow:owner",
+      "workflowId": "IBA6Xv5obzy7yfv8",
+      "projectId": "iFAkLNYTWjS24GpT",
+      "project": {
+        "createdAt": "2025-11-11T21:36:23.632Z",
+        "updatedAt": "2025-11-11T21:37:31.316Z",
+        "id": "iFAkLNYTWjS24GpT",
+        "name": "Luiz M <suportetaskai@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null
+      }
+    }
+  ]
+}

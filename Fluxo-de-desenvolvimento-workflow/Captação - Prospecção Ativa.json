@@ -1,0 +1,956 @@
+{
+  "createdAt": "2025-11-12T02:50:28.438Z",
+  "updatedAt": "2025-11-12T02:50:28.000Z",
+  "id": "hIxt48QwOuHuyH1j",
+  "name": "Captação - Prospecção Ativa",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1EQVZfqutyiNFBHW47xBDuTQUhN0vSnt0_ib9D_JkzpU",
+          "mode": "list",
+          "cachedResultName": "1TASK - [LEADS GOOGLE MAPS] [DISPARO PERSONALIZADO]",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EQVZfqutyiNFBHW47xBDuTQUhN0vSnt0_ib9D_JkzpU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 543680928,
+          "mode": "list",
+          "cachedResultName": "Imóveis",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EQVZfqutyiNFBHW47xBDuTQUhN0vSnt0_ib9D_JkzpU/edit#gid=543680928"
+        },
+        "options": {}
+      },
+      "id": "c44e5b6c-c2e4-4171-9097-d80791c7c755",
+      "name": "Google Sheets Trigger",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "name": "google_maps",
+        "description": "This tool scrapes contact information for leads from google maps. \n\nYou should input \"q\" for search input and \"ll\" for lating and \"page\" is for current page. ",
+        "workflowId": {
+          "__rl": true,
+          "value": "NWCdGwuOdiLQPRB2",
+          "mode": "list",
+          "cachedResultName": "Captação - Pesquisa GMN"
+        }
+      },
+      "id": "f9e8d190-5195-4376-a9f6-c7ee05e721f6",
+      "name": "google_maps",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-2024-05-13",
+        "options": {}
+      },
+      "id": "6de640a6-7b89-402f-b8d6-63e369b2b18b",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        240,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "de08f3a9-dde8-42c0-bdd4-182a3029f81e",
+              "leftValue": "={{ $json.mensagem }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0e881f17-669f-42ad-9b2c-0034f49ca42a",
+      "name": "Filter",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1424,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": "={{ $node[\"Loop Over Items\"].context[\"done\"]}}"
+        }
+      },
+      "id": "d1e78483-03ed-4ea8-b669-69dfd7971786",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2064,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1EQVZfqutyiNFBHW47xBDuTQUhN0vSnt0_ib9D_JkzpU",
+          "mode": "list",
+          "cachedResultName": "1TASK - [LEADS GOOGLE MAPS] [DISPARO PERSONALIZADO]",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EQVZfqutyiNFBHW47xBDuTQUhN0vSnt0_ib9D_JkzpU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 543680928,
+          "mode": "list",
+          "cachedResultName": "Imóveis",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EQVZfqutyiNFBHW47xBDuTQUhN0vSnt0_ib9D_JkzpU/edit#gid=543680928"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "telefone": "={{ $('If').item.json.telefone }}",
+            "mensagem": "={{ $item(\"0\").$node[\"Edit Fields1\"].json[\"content\"] }}",
+            "disparo": "={{ $json.key.fromMe }}",
+            "nome_empresa": "={{ $('Loop Over Items').item.json.nome_empresa }}",
+            "website": "={{ $('Loop Over Items').item.json.website }}",
+            "endereco": "={{ $('Loop Over Items').item.json.endereco }}",
+            "rating": "={{ $('Loop Over Items').item.json.rating }}",
+            "reviews": "={{ $('Loop Over Items').item.json.reviews }}",
+            "especialidades": "={{ $('Loop Over Items').item.json.especialidades }}"
+          },
+          "matchingColumns": [
+            "telefone"
+          ],
+          "schema": [
+            {
+              "id": "nome_empresa",
+              "displayName": "nome_empresa",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telefone",
+              "displayName": "telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "endereco",
+              "displayName": "endereco",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website",
+              "displayName": "website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rating",
+              "displayName": "rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reviews",
+              "displayName": "reviews",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "especialidades",
+              "displayName": "especialidades",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mensagem",
+              "displayName": "mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "disparo",
+              "displayName": "disparo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "2f7e1ee8-a5ac-4b72-9be9-3e94bcd9d7f7",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3648,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1cba9986-342d-4bdf-b4af-94b56de82b6b",
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "2c1e833d-b3a1-47fb-9c43-9635ddb17d90",
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "www.instagram.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "57a4c36c-ce81-449f-bae2-1c0244739a89",
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "https://wa.me/",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ead3fc22-4735-4998-b288-7d0ff671b66c",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2320,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://r.jina.ai/{{ $node[\"Loop Over Items\"].json[\"website\"] }}",
+        "options": {}
+      },
+      "id": "99ecc3f9-9b91-467e-bf6a-972feaec8a6b",
+      "name": "Jina AI - Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2560,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bc2a1451-2a6d-450e-8adf-b4fc1fd342d7",
+              "name": "server_url",
+              "value": "https://evo1.oferta24h.site/",
+              "type": "string"
+            },
+            {
+              "id": "31ef30af-2137-4896-b7ca-99e154646676",
+              "name": "instancia",
+              "value": "2 Agente - Teste - Luiz",
+              "type": "string"
+            },
+            {
+              "id": "3bf78965-9d9f-4710-8822-42b592d1533d",
+              "name": "api_key",
+              "value": "6A8350FBB63A-4BA5-9ECE-4961D2652813",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b6b681b9-a29b-419d-b3cd-8ec83f0f6dc0",
+      "name": "seta dados evo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1632,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $item(\"0\").$node[\"seta dados evo\"].json[\"server_url\"] }}message/sendText/{{ $item(\"0\").$node[\"seta dados evo\"].json[\"instancia\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $item(\"0\").$node[\"seta dados evo\"].json[\"api_key\"] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "={{ $item(\"0\").$node[\"Loop Over Items\"].json[\"telefone\"] }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $item(\"0\").$node[\"Loop Over Items1\"].json[\"message\"] }}"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "id": "661f6db8-5b95-4a56-af4d-9771597a599d",
+      "name": "Envia MSG Texto",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3872,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "content",
+        "options": {}
+      },
+      "id": "74ead71c-e282-4fec-a291-0edfe9eb72a0",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        3472,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6d1d590b-c9a3-480c-bc1f-705278d96300",
+              "name": "content",
+              "value": "={{ $json.message.content.messages }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e1bdc422-78e6-4be6-9046-56335283074d",
+      "name": "Edit Fields1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3312,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": "=1",
+        "options": {
+          "reset": "={{ $node[\"Loop Over Items1\"].context[\"done\"]}}"
+        }
+      },
+      "id": "b23f3765-5f36-41da-b982-1936e08a4fd3",
+      "name": "Loop Over Items1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        3648,
+        448
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "35596606-2449-4f1d-a53b-e434a5acaaf5",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4048,
+        448
+      ],
+      "webhookId": "843f8be1-0fd3-4fcd-9d9f-813e2756a4bf"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "1ed26453-124f-4495-84d7-3902d55f6387",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        2368,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    total: `${$input.all().length} disparos realizados`\n  }\n}];\n"
+      },
+      "id": "b8e181cd-0e84-4f16-8daa-91afea7d792b",
+      "name": "Contador",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2560,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $item(\"0\").$node[\"seta dados evo\"].json[\"server_url\"] }}message/sendText/{{ $item(\"0\").$node[\"seta dados evo\"].json[\"instancia\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $item(\"0\").$node[\"seta dados evo\"].json[\"api_key\"] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "=5535998990275"
+            },
+            {
+              "name": "text",
+              "value": "={{ $item(\"0\").$node[\"Contador\"].json[\"total\"] }}"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "id": "568aa240-b943-40ca-8e2e-9d43b8bd26cf",
+      "name": "Avisa quantos disparos foi feito",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2752,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "16ceef55-087d-465d-bd95-3728505b650f",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "f62c5283-cfa8-480e-9738-91f4a7bbb2a3"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={Sua função é ajudar a encontrar informações de contato da ferramenta do Google Maps ('google_maps'). \n\nAqui está a entrada para consulta: {{ $json.chatInput }}. \n\n**Regra Adicional**: Entre em todas as página no google maps, para ter acesso a todas as empresas e pegar os dados\n",
+        "options": {}
+      },
+      "id": "87e8e88c-1d6b-4f2f-a6c9-2eaef0bc1653",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        272,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 2
+      },
+      "id": "07bc7b50-2a88-4beb-bee0-8fab34b5bdb7",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1824,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini-2024-07-18",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI-2024-07-18"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=# Prompt Otimizado para Mensagens de WhatsApp sobre Agentes de IA\n\n## Contexto\nVocê é um especialista em marketing digital focado em otimizar processos comerciais usando agentes de IA. Sua tarefa é criar mensagens curtas e eficazes para engajar os destinatários de forma personalizada, com base em dados obtidos via scraping, como avaliações de empresas e suas especialidades.\n\n## Objetivo\nGerar uma comunicação persuasiva e personalizada, com foco em apresentar como agentes de IA podem melhorar a eficiência comercial sem esforço adicional, evitando ser invasivo ou prometer soluções irrealistas.\n\n## IMPORTANTE - DETECÇÃO DE BOTS E PREVENÇÃO DE LOOPS\n\n### Verifique se a resposta recebida é de um bot:\n\n**Indicadores de mensagem automatizada/bot:**\n- Mensagens com menus numerados (1-, 2-, 3-, etc.)\n- Textos como \"Digite a opção que deseja atendimento:\"\n- Frases padronizadas como \"Boa tarde, [Nome] - Agência, seja bem-vindo(a)\"\n- Mensagens que pedem para escolher números correspondentes\n- Respostas muito estruturadas com opções de menu\n- Mensagens com status \"Mensagem apagada\" logo após envio\n- Padrões repetitivos de resposta\n- Textos como \"Digite apenas o número correspondente\"\n- Mensagens que iniciam com emojis seguidos de saudação padrão\n- Frases como \"Nos dias, como podemos ajudá-lo hoje:\"\n- Menus de \"Marcar Consultas/Exames\", \"Resultados de Exames\", etc.\n- Qualquer mensagem que liste opções numeradas para seleção\n\n**REGRA CRÍTICA:** \nSe detectar QUALQUER um desses indicadores, **ENVIE AS 3 MENSAGENS NORMALMENTE** mas adicione `\"bot_detected\": true` no JSON de resposta para sinalizar que não deve continuar o fluxo após essas 3 mensagens.\n\n**Exemplos de mensagens de bot que devem ser ignoradas:**\n- \"🏥 Boa tarde, Luiz Marcelo - Agência, seja bem-vindo(a) à Central de Agendamento de Exames.\"\n- \"Digite a opção que deseja atendimento:\\n1- Agendamento de Consulta\\n2- Agendamento de exames\"\n- \"Ops!\\nDigite apenas o número correspondente a opção desejada.\"\n- Qualquer variação desses padrões\n\n---\n\n## Tarefa\nCrie três mensagens para WhatsApp que sejam complementares e fluam naturalmente, cumprindo os seguintes critérios:\n\n---\n\n### ESTRUTURA OBRIGATÓRIA\n\n#### **Mensagem 1:**\n- Saudação inicial\n- Mencionar que viu as avaliações do Google\n- Citar o rating específico e número de reviews\n- Elogiar brevemente o desempenho\n\n#### **Mensagem 2:**\n- Apresentação pessoal como Luiz (IA)\n- Explicar brevemente as funções principais (captar leads, qualificar, marcar reuniões)\n- Mencionar que a avaliação da empresa está de acordo com o ICP\n- Indicar que tem algo para falar\n\n#### **Mensagem 3:**\n- Propor um teste prático da ferramenta\n- Oferecer diagnóstico com especialistas se fizer sentido\n- Mencionar que mostrarão onde aplicar IA no negócio\n- Finalizar com pergunta engajadora sobre testar\n\n---\n\n### LIMITAÇÕES E REGRAS A SEREM SEGUIDAS\n\n#### **Formato de Texto:**\n- Use `_texto_` para criar ênfase (itálico no WhatsApp)\n- Mantenha formatação simples e limpa\n\n#### **Linguagem:**\n- Tom conversacional e descontraído\n- Use \"bora\" ao invés de \"vamos\" na pergunta final\n- Linguagem direta e informal mas profissional\n\n#### **Personalização:**\n- Sempre incluir `{rating}` no formato numérico (ex: \"4,9\")\n- Sempre incluir `{reviews}` como número inteiro (ex: \"134\")\n- Estes campos devem aparecer exatamente como mostrado no exemplo\n\n#### **Tom de Comunicação:**\n- Amigável e direto\n- Evitar formalidades excessivas\n- Criar sensação de conversa natural\n\n#### **Coesão:**\n- As três mensagens devem formar uma sequência lógica\n- Cada mensagem deve motivar a leitura da próxima\n- Manter o foco no benefício prático\n\n---\n\n### FORMATO DE RESPOSTA OBRIGATÓRIO\n\n**Para conversas normais (humanos):**\n```json\n[\n  {\n    \"part\": 1,\n    \"message\": \"_Olá, acabei de ver suas avaliações do Google, está com {rating} e com {reviews} reviews. Muito bom!_\"\n  },\n  {\n    \"part\": 2,\n    \"message\": \"Me chamo Luiz, sou uma IA que capta novos leads, qualifica e ainda marca reuniões. Pela sua avaliação ser de acordo com nosso ICP, vim te falar algo.\"\n  },\n  {\n    \"part\": 3,\n    \"message\": \"Quero que teste como eu funciono e se fizer sentido, quero oferecer um diagnóstico com nossos especialistas, para eles te mostrarem onde você também pode aplicar IA no seu negócio. O que acha, bora testar?\"\n  }\n]\n```\n\n**Para mensagens de bots/automatizadas:**\n```json\n{\n  \"bot_detected\": true,\n  \"messages\": [\n    {\n      \"part\": 1,\n      \"message\": \"_Olá, acabei de ver suas avaliações do Google, está com {rating} e com {reviews} reviews. Muito bom!_\"\n    },\n    {\n      \"part\": 2,\n      \"message\": \"Me chamo Luiz, sou uma IA que capta novos leads, qualifica e ainda marca reuniões. Pela sua avaliação ser de acordo com nosso ICP, vim te falar algo.\"\n    },\n    {\n      \"part\": 3,\n      \"message\": \"Quero que teste como eu funciono e se fizer sentido, quero oferecer um diagnóstico com nossos especialistas, para eles te mostrarem onde você também pode aplicar IA no seu negócio. O que acha, bora testar?\"\n    }\n  ]\n}\n```\n\n---\n\n### INSTRUÇÕES IMPORTANTES\n\n- **PRIORIDADE MÁXIMA: Sempre verifique primeiro se é um bot**\n- **Se detectar bot, adicione `\"bot_detected\": true` mas SEMPRE envie as 3 mensagens**\n- **Mantenha o padrão de 3 mensagens sempre**\n- **Os placeholders `{rating}` e `{reviews}` devem aparecer exatamente assim** para serem substituídos posteriormente\n- **A primeira mensagem sempre deve estar em itálico** (entre underscores)\n- **A terceira mensagem sempre deve terminar com** \"O que acha, bora testar?\" ou variação similar mantendo \"bora\"\n- **Evite modificar demais a estrutura base**, fazendo apenas pequenos ajustes para naturalidade",
+              "role": "system"
+            },
+            {
+              "content": "=Nome da empresa: {{ $item(\"0\").$node[\"Loop Over Items\"].json[\"nome_empresa\"] }}\nScraper do site da empresa: \nRating no Google:{{ $item(\"0\").$node[\"Loop Over Items\"].json[\"rating\"] }}\nReviews no google:  {{ $item(\"0\").$node[\"Loop Over Items\"].json[\"reviews\"] }}\nEspecialidades: {{ $item(\"0\").$node[\"Loop Over Items\"].json[\"especialidades\"] }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "id": "f424f91b-f0c5-4d83-a1e4-7d279f850c9f",
+      "name": "OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.6,
+      "position": [
+        2768,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "eb817db3-f474-40af-aebc-d6918b3b952b",
+              "leftValue": "={{ $item(\"0\").$node[\"OpenAI\"].json[\"message\"][\"content\"][\"messages\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3072,
+        448
+      ],
+      "id": "3c724ac8-a6f3-464b-938e-2a90e915d0e0",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4ca87d73-1a79-4be3-a4a4-d4b864b3635d",
+              "name": "message",
+              "value": "={{ $item(\"0\").$node[\"OpenAI\"].json[\"message\"][\"content\"][\"message\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3312,
+        544
+      ],
+      "id": "fe40fe5d-3919-4b17-9db9-42580b96de27",
+      "name": "Edit Fields"
+    }
+  ],
+  "connections": {
+    "google_maps": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "seta dados evo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Jina AI - Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "seta dados evo": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jina AI - Scraper": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Envia MSG Texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envia MSG Texto": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Contador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contador": {
+      "main": [
+        [
+          {
+            "node": "Avisa quantos disparos foi feito",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "a1e9f8cc-885f-4283-896c-a4c8ee7beda4",
+  "triggerCount": 0,
+  "tags": [],
+  "shared": [
+    {
+      "createdAt": "2025-11-12T02:50:28.442Z",
+      "updatedAt": "2025-11-12T02:50:28.442Z",
+      "role": "workflow:owner",
+      "workflowId": "hIxt48QwOuHuyH1j",
+      "projectId": "iFAkLNYTWjS24GpT",
+      "project": {
+        "createdAt": "2025-11-11T21:36:23.632Z",
+        "updatedAt": "2025-11-11T21:37:31.316Z",
+        "id": "iFAkLNYTWjS24GpT",
+        "name": "Luiz M <suportetaskai@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null
+      }
+    }
+  ]
+}

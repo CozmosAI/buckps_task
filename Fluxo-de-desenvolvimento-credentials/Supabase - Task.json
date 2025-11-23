@@ -1,0 +1,12 @@
+{
+  "createdAt": "2025-11-12T02:52:08.068Z",
+  "updatedAt": "2025-11-12T02:52:22.558Z",
+  "id": "aDsDtNx5ku7Bia65",
+  "name": "Supabase - Task",
+  "data": {
+    "host": "https://hjsjnkwuyrcpkggdkypp.supabase.co",
+    "serviceRole": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhqc2pua3d1eXJjcGtnZ2RreXBwIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc0MjQ4MDIxMCwiZXhwIjoyMDU4MDU2MjEwfQ.yHzSfkf5ABkOcj2g01gG9tP0qAi7r2IPeemLGry8NEg"
+  },
+  "type": "supabaseApi",
+  "isManaged": false
+}

@@ -1,0 +1,13 @@
+{
+  "createdAt": "2025-11-12T07:47:10.146Z",
+  "updatedAt": "2025-11-12T07:54:19.708Z",
+  "id": "Xfdg7mrVmag42A7g",
+  "name": "Redis - Ed",
+  "data": {
+    "password": "cOuVhqGgCPTPAEMo34FzFRzJj69oNtr5",
+    "host": "redis-12531.c245.us-east-1-3.ec2.cloud.redislabs.com",
+    "port": 12531
+  },
+  "type": "redis",
+  "isManaged": false
+}

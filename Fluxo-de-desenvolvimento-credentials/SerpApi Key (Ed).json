@@ -1,0 +1,11 @@
+{
+  "createdAt": "2025-11-12T02:53:27.370Z",
+  "updatedAt": "2025-11-12T02:53:27.369Z",
+  "id": "aXCpCdKUi87UZoKm",
+  "name": "SerpApi Key (Ed)",
+  "data": {
+    "apiKey": "8d9d15035f3b44933a69bec0164cbba4395decb02c46d035be4ad15b86189c2c"
+  },
+  "type": "serpApi",
+  "isManaged": false
+}

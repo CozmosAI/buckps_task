@@ -1,0 +1,23 @@
+{
+  "createdAt": "2025-11-19T04:56:38.659Z",
+  "updatedAt": "2025-11-23T14:50:34.646Z",
+  "id": "J01U3KiiwJCrodHH",
+  "name": "Sheets Google (Ed)",
+  "data": {
+    "clientId": "422687619452-rc1t1dut43fgn5efn79dlek2c08evj27.apps.googleusercontent.com",
+    "clientSecret": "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",
+    "oauthTokenData": {
+      "access_token": "ya29.a0ATi6K2v9QKOtlVg_n4mVQLDohluljnMnifo5z67guV0G9rb9QCu_wv7hpyizQzAiNoHmhJXTocx1x4-mfndXjay3d-90YJ8CfEwe3EyyfZDavEvRIAVREq6IwZVVHDkhz8fAwgm8XFYCbOE4c09SpIxziRIa7fFsBckIEMy8rC6S6pJwHeqGcfZ1jcbHelaJACIYXxIVaCgYKAToSARUSFQHGX2MiNx9b8YUYcVeCUWAfh1dcIQ0207",
+      "expires_in": 3599,
+      "refresh_token": "1//0hFoW_biNKFQUCgYIARAAGBESNwF-L9IrqAq6-tJwuQWQybAIClODfeRW06Mndm2QW6AkYOAmhDYXYQ168NwBanaXmwmNiLu5zs4",
+      "scope": "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.metadata https://www.googleapis.com/auth/spreadsheets",
+      "token_type": "Bearer",
+      "refresh_token_expires_in": 224371,
+      "callbackQueryString": {
+        "scope": "https://www.googleapis.com/auth/drive.metadata https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets"
+      }
+    }
+  },
+  "type": "googleSheetsOAuth2Api",
+  "isManaged": false
+}

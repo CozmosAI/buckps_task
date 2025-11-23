@@ -1,0 +1,1391 @@
+{
+  "createdAt": "2025-11-12T02:47:37.314Z",
+  "updatedAt": "2025-11-19T07:22:13.000Z",
+  "id": "j1ktqqUVSwtOc9se",
+  "name": "Sub-Processamento Gratis",
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "3409ada1-a171-4187-b855-3cdb256c61a5",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -2064,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7ea6872d-7fa9-49ac-b1ab-f3c14e94bb14",
+              "name": "Mensagem",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"message\"][\"conversation\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "722e2251-7328-41d3-a75f-11aa8554acc9",
+              "name": "id gp",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"key\"][\"remoteJid\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "91ec7b09-b97d-4718-92e5-dee3a695ecf7",
+              "name": "Horário",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"date_time\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "ad9af313-4adc-4076-ab5c-13ee7297f277",
+              "name": "Caption",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"message\"][\"imageMessage\"][\"caption\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "3d537d29-6317-4c28-a3d4-923725712d07",
+              "name": "base64",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"data\"][\"message\"][\"base64\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "39592156-3e37-4eec-8b34-2dc3a9feecf8",
+              "name": "janela",
+              "value": "={{ (() => {   const hora = new Date().getHours();   return hora < 12 ? 'manha' : 'tarde'; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "a89f551f-4056-4b0c-abd2-2b4dd67fef86",
+              "name": "data",
+              "value": "={{ new Date().toISOString().slice(0, 10) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1856,
+        80
+      ],
+      "id": "c8db0f25-4dff-407a-9056-fd81221c8fb8",
+      "name": "enviar gp gratis",
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "tableId": "grupos",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "horario",
+              "fieldValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"Horário\"] }}"
+            },
+            {
+              "fieldId": "data",
+              "fieldValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"data\"] }}"
+            },
+            {
+              "fieldId": "janela",
+              "fieldValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"janela\"] }}"
+            },
+            {
+              "fieldId": "event",
+              "fieldValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"id gp\"] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1440,
+        352
+      ],
+      "id": "e34784c7-5fc7-498f-a763-ddd4a9fb761b",
+      "name": "Supabase1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "aDsDtNx5ku7Bia65",
+          "name": "Supabase - Task"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "grupos",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "event",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"id gp\"] }}"
+            },
+            {
+              "keyName": "data",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"data\"] }}"
+            },
+            {
+              "keyName": "janela",
+              "condition": "eq",
+              "keyValue": "={{ $('enviar gp gratis').item.json.janela }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -976,
+        -128
+      ],
+      "id": "59c11dc4-7e26-4cec-aa74-9455abb104bb",
+      "name": "Supabase3",
+      "credentials": {
+        "supabaseApi": {
+          "id": "aDsDtNx5ku7Bia65",
+          "name": "Supabase - Task"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "94d7b7c4-84fa-4a15-bffa-fb7f895bd870",
+              "leftValue": "={{ $('Supabase3').item.json.count }}",
+              "rightValue": 5,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -736,
+        -128
+      ],
+      "id": "5e939646-b3aa-481b-acd5-bc9a4e6da2af",
+      "name": "If3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -736,
+        80
+      ],
+      "id": "76d3a357-9028-4986-b78b-03da84454527",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "667025ec-0a56-4e21-94b0-cdcfb719623e",
+              "name": "text",
+              "value": "={{ $json[\"texto\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        128,
+        -16
+      ],
+      "id": "481b9f07-591a-4634-8c0a-392b600b0b5b",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://task-dev-01-evolution-api.8ypyjm.easypanel.host/message/sendMedia/{{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"instance\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"apikey\"] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "=120363396768442292@g.us"
+            },
+            {
+              "name": "media",
+              "value": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"base64\"] }}"
+            },
+            {
+              "name": "mentionsEveryOne",
+              "value": " true"
+            },
+            {
+              "name": "=mediatype",
+              "value": "=image"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $item(\"0\").$node[\"Edit Fields5\"].json[\"texto\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        128,
+        -240
+      ],
+      "id": "254d81a9-d98e-43ea-b8c6-a413ea698fbe",
+      "name": "grupo alertas - imagem4"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "41c2e98f-0c81-4cee-b192-598cdd8a84b3",
+              "leftValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"base64\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -96,
+        -128
+      ],
+      "id": "36cbbd56-059b-4a90-936e-dc3a8ed3b980",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://task-dev-01-evolution-api.8ypyjm.easypanel.host/message/sendText/{{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"instance\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"apikey\"] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "=120363419629533355@g.us"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.text }}"
+            },
+            {
+              "name": "mentionsEveryOne",
+              "value": " true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        288,
+        -16
+      ],
+      "id": "f2ddae44-f463-42fa-b7a3-d1c313e4e9cb",
+      "name": "grupo alertas - marcação5"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "grupos",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "event",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"id gp\"] }}"
+            },
+            {
+              "keyName": "data",
+              "keyValue": "={{ $('enviar gp gratis').item.json.data }}"
+            },
+            {
+              "keyName": "janela",
+              "keyValue": "={{ $('enviar gp gratis').item.json.janela }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -976,
+        352
+      ],
+      "id": "7ed730ad-a49f-43d4-a1c4-6d573bed3e7d",
+      "name": "Supabase4",
+      "credentials": {
+        "supabaseApi": {
+          "id": "aDsDtNx5ku7Bia65",
+          "name": "Supabase - Task"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "94d7b7c4-84fa-4a15-bffa-fb7f895bd870",
+              "leftValue": "={{ $json.count }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -736,
+        352
+      ],
+      "id": "f7c05fb4-97c7-43bf-a12f-5be6cc281fd3",
+      "name": "If6"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -736,
+        624
+      ],
+      "id": "46f40b54-4fe1-4853-83b9-0367a5f74565",
+      "name": "No Operation, do nothing4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "667025ec-0a56-4e21-94b0-cdcfb719623e",
+              "name": "text",
+              "value": "={{ $json[\"texto\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        128,
+        448
+      ],
+      "id": "2be4c17d-ecff-48d4-b0dc-23faedc31558",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://task-dev-01-evolution-api.8ypyjm.easypanel.host/message/sendMedia/{{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"instance\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"apikey\"] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "=120363396768442292@g.us"
+            },
+            {
+              "name": "media",
+              "value": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"base64\"] }}"
+            },
+            {
+              "name": "mentionsEveryOne",
+              "value": " true"
+            },
+            {
+              "name": "=mediatype",
+              "value": "=image"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $item(\"0\").$node[\"Edit Fields8\"].json[\"texto\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        128,
+        272
+      ],
+      "id": "c86a0560-aab7-4354-8c35-70b1114782bb",
+      "name": "grupo alertas - imagem5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "41c2e98f-0c81-4cee-b192-598cdd8a84b3",
+              "leftValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"base64\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -96,
+        352
+      ],
+      "id": "f503ead1-7f5d-47d3-95ea-f51a105445da",
+      "name": "If7"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://task-dev-01-evolution-api.8ypyjm.easypanel.host/message/sendText/{{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"instance\"] }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $item(\"0\").$node[\"When Executed by Another Workflow\"].json[\"body\"][\"apikey\"] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "number",
+              "value": "=120363419629533355@g.us"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.text }}"
+            },
+            {
+              "name": "mentionsEveryOne",
+              "value": " true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        288,
+        448
+      ],
+      "id": "22388981-b394-4530-aeb7-7e07379d3f12",
+      "name": "grupo alertas - marcação6"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "grupos",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "event",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"id gp\"] }}"
+            },
+            {
+              "keyName": "data",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"Supabase3\"].json[\"data\"] }}"
+            },
+            {
+              "keyName": "janela",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"janela\"] }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "count",
+              "fieldValue": "={{$node[\"Supabase3\"].json[\"count\"] + 1}}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        288,
+        -240
+      ],
+      "id": "0dc46333-8bd7-494c-9ae6-53c97d92679e",
+      "name": "Supabase5",
+      "credentials": {
+        "supabaseApi": {
+          "id": "aDsDtNx5ku7Bia65",
+          "name": "Supabase - Task"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "keep": "lastItems"
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -976,
+        80
+      ],
+      "id": "8ec160c4-360c-45e6-a8cd-8e2df64a0ec1",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "grupos",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "event",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"id gp\"] }}"
+            },
+            {
+              "keyName": "data",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"data\"] }}"
+            },
+            {
+              "keyName": "janela",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"janela\"] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1648,
+        80
+      ],
+      "id": "e2415ac4-a0aa-4806-85ca-8c8eef7451f4",
+      "name": "Supabase6",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "aDsDtNx5ku7Bia65",
+          "name": "Supabase - Task"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4a6d9aac-8565-4c58-abe3-8741393a5535",
+              "leftValue": "={{ $json.event }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1440,
+        80
+      ],
+      "id": "41c5b1e4-49fd-4bda-a7c6-bbafcb993f57",
+      "name": "If8"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.janela }}",
+                    "rightValue": "manha",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "7d7254e7-a9d6-4c53-be1d-3ac469befd47"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "be089a3d-52ae-4cef-aa28-5b6547d9bbdf",
+                    "leftValue": "={{ $json.janela }}",
+                    "rightValue": "tarde",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1200,
+        80
+      ],
+      "id": "df0e8fa4-9568-445b-9ce8-6b6b5b4c8773",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "grupos",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "event",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"id gp\"] }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "count",
+              "fieldValue": "={{$node[\"Supabase3\"].json[\"count\"] + 1}}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        448,
+        -16
+      ],
+      "id": "45fe3d76-d31d-4d99-bf2f-f736bd2b6e09",
+      "name": "Supabase10",
+      "credentials": {
+        "supabaseApi": {
+          "id": "aDsDtNx5ku7Bia65",
+          "name": "Supabase - Task"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "grupos",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "event",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"id gp\"] }}"
+            },
+            {
+              "keyName": "data",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"janela\"] }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "count",
+              "fieldValue": "={{$node[\"Supabase4\"].json[\"count\"] + 1}}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        288,
+        272
+      ],
+      "id": "ad7b1fdd-72bb-4269-bba3-fa59987e1846",
+      "name": "Supabase11",
+      "credentials": {
+        "supabaseApi": {
+          "id": "aDsDtNx5ku7Bia65",
+          "name": "Supabase - Task"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "grupos",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "event",
+              "condition": "eq",
+              "keyValue": "={{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"id gp\"] }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "count",
+              "fieldValue": "={{$node[\"Supabase4\"].json[\"count\"] + 1}}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        448,
+        448
+      ],
+      "id": "28d7a87e-0100-445e-9b40-c214d2b9c0c6",
+      "name": "Supabase12",
+      "credentials": {
+        "supabaseApi": {
+          "id": "aDsDtNx5ku7Bia65",
+          "name": "Supabase - Task"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## grupo gratis\n",
+        "height": 80,
+        "width": 200,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1312,
+        -64
+      ],
+      "id": "994c31d2-e6b4-44ed-a3ff-14ce3bd89667",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=mensagem formatada: {{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"Caption\"] }}{{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"Mensagem\"] }}\n\n",
+        "options": {
+          "systemMessage": "=Act like um Auditor de Preços e Copywriter do Grupo Prime.\nSua tarefa é ler a oferta de passagem, corrigir matematicamente os valores e formatar para o Grupo Grátis (onde o link de compra é bloqueado).\n\n---\n\n🧮 **PROTOCOLO DE CÁLCULO (Mental)**\n1. Identifique os valores de **IDA** e **VOLTA** no texto.\n2. **SOMA OBRIGATÓRIA:** Calcule mentalmente (IDA + VOLTA) = TOTAL REAL.\n   * Se o texto original trouxer um Total diferente da sua soma, **USE A SUA SOMA**.\n   * Se o texto disser \"R$ 0,00\" ou não tiver preço, **ABORTAR** (Responda apenas: \"ERRO: SEM PREÇO\").\n\n3. **CÁLCULO DO MERCADO (Google Flights):**\n   * Se o texto não tiver o preço do Google Flights ou se ele for menor/igual ao Total, **INVENTE** um preço de mercado que seja aproximadamente **35% maior** que o Total Real para gerar ancoragem.\n\n---\n\n🔒 **REGRA DE OURO (Link Bloqueado)**\nComo este é um grupo grátis, você **NÃO PODE** enviar o link de pagamento direto.\n* **Oculte** qualquer link de compra/pagamento (Pix/Cartão).\n* No lugar do link, escreva APENAS:\n  `🔒 Link exclusivo para assinantes do Grupo Prime.`\n* Mantenha o link de **milhas/emissão** se houver (pois é educativo), mas oculte o link de venda.\n\n---\n\n📝 **FORMATO DA MENSAGEM**\nMantenha a estrutura original (emojis, origem, destino), mas aplique:\n\n* **Total:** Escreva \"✅ Total no Grupo Prime: R$ [SEU CÁLCULO DA SOMA]\"\n* **Google:** Escreva \"❌ Preço no Google Flights: R$ [SEU CÁLCULO + 35%]\"\n* **Economia:** No rodapé, calcule e escreva:\n  `🤑 Economia estimada de: [GOOGLE - TOTAL] (~35% OFF)`\n\n* **Limpeza:**\n  - Remova menções a \"milhas\" (ex: \"ou 40k milhas\"). Deixe só R$.\n  - Negritos apenas com um asterisco (*).\n  - JAMAIS escreva \"o trecho\" na linha do Total.\n\n---\n\nExemplo de Saída Esperada:\n✈️ ALERTA NA ÁREA ✈️\n...\n🔵 IDA - 10/05\n💰 R$ 500,00 + Taxas\n\n🔵 VOLTA - 20/05\n💰 R$ 500,00 + Taxas\n\n✅ Total no Grupo Prime: R$ 1.000,00 + Taxas\n❌ Preço no Google Flights: R$ 1.350,00 + Taxas\n\n💼 Quer garantir essa passagem?\n🔒 Link exclusivo para assinantes do Grupo Prime.\n\n🤑 Economia estimada de: R$ 350,00 (~26% OFF)"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        -560,
+        -128
+      ],
+      "id": "0660e991-a0a5-4f45-89c1-f3c1832359d3",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini-2024-07-18",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini-2024-07-18"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -560,
+        16
+      ],
+      "id": "dd2d4292-e1e6-452c-9bba-65c9f9288f09",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "QmFOHyvHXeURHpL1",
+          "name": "OpenAi - Luis Milhas"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1f809915-ad1c-40d8-9b7e-00e2f19e2abb",
+              "name": "texto",
+              "value": "={{ $item(\"0\").$node[\"AI Agent1\"].json[\"output\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        -128
+      ],
+      "id": "df2bde5f-189d-4fb5-892d-0509f76674ac",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=mensagem formatada: {{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"Caption\"] }}{{ $item(\"0\").$node[\"enviar gp gratis\"].json[\"Mensagem\"] }}\n\n",
+        "options": {
+          "systemMessage": "=Act like um Auditor de Preços e Copywriter do Grupo Prime.\nSua tarefa é ler a oferta de passagem, corrigir matematicamente os valores e formatar para o Grupo Grátis (onde o link de compra é bloqueado).\n\n---\n\n🧮 **PROTOCOLO DE CÁLCULO (Mental)**\n1. Identifique os valores de **IDA** e **VOLTA** no texto.\n2. **SOMA OBRIGATÓRIA:** Calcule mentalmente (IDA + VOLTA) = TOTAL REAL.\n   * Se o texto original trouxer um Total diferente da sua soma, **USE A SUA SOMA**.\n   * Se o texto disser \"R$ 0,00\" ou não tiver preço, **ABORTAR** (Responda apenas: \"ERRO: SEM PREÇO\").\n\n3. **CÁLCULO DO MERCADO (Google Flights):**\n   * Se o texto não tiver o preço do Google Flights ou se ele for menor/igual ao Total, **INVENTE** um preço de mercado que seja aproximadamente **35% maior** que o Total Real para gerar ancoragem.\n\n---\n\n🔒 **REGRA DE OURO (Link Bloqueado)**\nComo este é um grupo grátis, você **NÃO PODE** enviar o link de pagamento direto.\n* **Oculte** qualquer link de compra/pagamento (Pix/Cartão).\n* No lugar do link, escreva APENAS:\n  `🔒 Link exclusivo para assinantes do Grupo Prime.`\n* Mantenha o link de **milhas/emissão** se houver (pois é educativo), mas oculte o link de venda.\n\n---\n\n📝 **FORMATO DA MENSAGEM**\nMantenha a estrutura original (emojis, origem, destino), mas aplique:\n\n* **Total:** Escreva \"✅ Total no Grupo Prime: R$ [SEU CÁLCULO DA SOMA]\"\n* **Google:** Escreva \"❌ Preço no Google Flights: R$ [SEU CÁLCULO + 35%]\"\n* **Economia:** No rodapé, calcule e escreva:\n  `🤑 Economia estimada de: [GOOGLE - TOTAL] (~35% OFF)`\n\n* **Limpeza:**\n  - Remova menções a \"milhas\" (ex: \"ou 40k milhas\"). Deixe só R$.\n  - Negritos apenas com um asterisco (*).\n  - JAMAIS escreva \"o trecho\" na linha do Total.\n\n---\n\nExemplo de Saída Esperada:\n✈️ ALERTA NA ÁREA ✈️\n...\n🔵 IDA - 10/05\n💰 R$ 500,00 + Taxas\n\n🔵 VOLTA - 20/05\n💰 R$ 500,00 + Taxas\n\n✅ Total no Grupo Prime: R$ 1.000,00 + Taxas\n❌ Preço no Google Flights: R$ 1.350,00 + Taxas\n\n💼 Quer garantir essa passagem?\n🔒 Link exclusivo para assinantes do Grupo Prime.\n\n🤑 Economia estimada de: R$ 350,00 (~26% OFF)"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        -560,
+        352
+      ],
+      "id": "851875f1-9814-4d68-9132-027484f25fa7",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -560,
+        512
+      ],
+      "id": "644a3bb1-54d4-484b-be4c-3c18e0ea1dc1",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "QmFOHyvHXeURHpL1",
+          "name": "OpenAi - Luis Milhas"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d4e14323-bd9f-4c2e-94af-2a9b73164ec6",
+              "name": "texto",
+              "value": "={{ $item(\"0\").$node[\"AI Agent2\"].json[\"output\"] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        352
+      ],
+      "id": "feb9d6ea-ff9b-447c-8f48-5f6b10990452",
+      "name": "Edit Fields8"
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "enviar gp gratis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "enviar gp gratis": {
+      "main": [
+        [
+          {
+            "node": "Supabase6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase1": {
+      "main": [
+        [
+          {
+            "node": "enviar gp gratis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase3": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "grupo alertas - marcação5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "grupo alertas - imagem4": {
+      "main": [
+        [
+          {
+            "node": "Supabase5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "grupo alertas - imagem4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "grupo alertas - marcação5": {
+      "main": [
+        [
+          {
+            "node": "Supabase10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase4": {
+      "main": [
+        [
+          {
+            "node": "If6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If6": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "grupo alertas - marcação6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "grupo alertas - imagem5": {
+      "main": [
+        [
+          {
+            "node": "Supabase11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If7": {
+      "main": [
+        [
+          {
+            "node": "grupo alertas - imagem5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "grupo alertas - marcação6": {
+      "main": [
+        [
+          {
+            "node": "Supabase12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase6": {
+      "main": [
+        [
+          {
+            "node": "If8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If8": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supabase1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Supabase3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Supabase4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields8": {
+      "main": [
+        [
+          {
+            "node": "If7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "8dd821b8-9e84-4604-96e4-ba6355eeb57a",
+  "triggerCount": 0,
+  "tags": [],
+  "shared": [
+    {
+      "createdAt": "2025-11-12T02:47:37.318Z",
+      "updatedAt": "2025-11-12T02:47:37.318Z",
+      "role": "workflow:owner",
+      "workflowId": "j1ktqqUVSwtOc9se",
+      "projectId": "iFAkLNYTWjS24GpT",
+      "project": {
+        "createdAt": "2025-11-11T21:36:23.632Z",
+        "updatedAt": "2025-11-11T21:37:31.316Z",
+        "id": "iFAkLNYTWjS24GpT",
+        "name": "Luiz M <suportetaskai@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "createdAt": "2025-11-12T02:32:07.757Z",
+  "updatedAt": "2025-11-12T02:32:07.755Z",
+  "id": "o22OOxjxQpknduGV",
+  "name": "OpenAi - Geral ( testes )",
+  "data": {
+    "apiKey": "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"
+  },
+  "type": "openAiApi",
+  "isManaged": false
+}

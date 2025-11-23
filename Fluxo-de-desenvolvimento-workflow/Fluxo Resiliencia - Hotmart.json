@@ -1,0 +1,816 @@
+{
+  "createdAt": "2025-11-12T02:40:57.155Z",
+  "updatedAt": "2025-11-22T16:06:37.000Z",
+  "id": "9DR8ChMm8U8MmRxd",
+  "name": "Fluxo Resiliencia - Hotmart",
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://identitytoolkit.googleapis.com/v1/accounts:update?key=AIzaSyA-tntiH_1ZjHtZEQhx8zkS45S2Gi_XsR8",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $node[\"Obter Token de Acesso\"].json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"localId\": \"{{ $json.localId || $json.users[0].localId }}\",\n  \"customAttributes\": \"{\\\"hotmartAccess\\\":true}\"\n}",
+        "options": {
+          "allowUnauthorizedCerts": false,
+          "lowercaseHeaders": true,
+          "redirect": {},
+          "response": {},
+          "pagination": {},
+          "proxy": "",
+          "timeout": 10000
+        }
+      },
+      "name": "Definir Permissão",
+      "position": [
+        1216,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "id": "31e59313-d0e9-4aa8-acbe-c58db43ee0eb",
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-hotmart.hotmartTrigger",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        80
+      ],
+      "id": "b78f56f1-3349-4ac2-ae01-5395b428077c",
+      "name": "Hotmart Trigger",
+      "webhookId": "68df91e2-f3b7-44b1-a3cc-a8175bf38225"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "APPROVED",
+                    "leftValue": "={{ $json.data.purchase.status }}",
+                    "id": "1555086f-8e9a-4845-89d9-1aed37afa306"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "APPROVED"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data.purchase.status }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "CANCELED",
+                    "id": "aa9f80de-98ab-49e2-b52f-232b5a284737"
+                  },
+                  {
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "REFUNDED",
+                    "leftValue": "={{ $json.data.purchase.status }}",
+                    "id": "4425b0e3-f4be-4849-9473-e582e90414b2"
+                  },
+                  {
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.data.purchase.status }}",
+                    "rightValue": "EXPIRED",
+                    "id": "4d20429d-cfcd-4e32-bcc4-c5a7ba512d86"
+                  }
+                ],
+                "combinator": "or"
+              },
+              "renameOutput": true,
+              "outputKey": "CANCELED"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true,
+          "renameFallbackOutput": "Extra",
+          "allMatchingOutputs": false
+        }
+      },
+      "name": "Purchase Status Switch",
+      "position": [
+        -384,
+        64
+      ],
+      "type": "n8n-nodes-base.switch",
+      "id": "2a6283db-88bd-4eca-bd9b-a27023174c83",
+      "typeVersion": 3.2
+    },
+    {
+      "parameters": {
+        "jsCode": "// Requer a biblioteca de criptografia interna do Node.js\nconst crypto = require('crypto');\n\n// ****** DADOS CORRIGIDOS DA SUA CHAVE DE SERVIÇO ******\nconst client_email = \"firebase-adminsdk-fbsvc@resilience-hub-m8bdt.iam.gserviceaccount.com\";\nconst private_key = `-----BEGIN PRIVATE KEY-----\\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQCOI1lG2Sm/KU1D\\nWRY3gKMd82dN8hvPpi8tEs3FL4BQ5a6ckh7bI36uD5UQtjL6UMInAbzwnOLhsro6\\nhl0J/nuyifwXhTjcniMtrTiCrjRBRQDRJND8mnj1AEjV7sVmso27jpcD9Ga4F04H\\nY+FOuF59p/T9ggdsAiOzY6R/jOjKIYZ6fFOcTnWvrrn/JZblGGrA4DnPZmP2Fw0H\\n3DOSooglzyf1neY7HLGIbBSLhVp9tisMqm3giztmit+cz/r3KjoV8+WWvQrAtGQs\\nqLqk9PfmDdpYd4N12Cs99+9oFGxrYpflfTrrPIBIudrYfz4vOjm8Qrp3E/0z/d1A\\nnBQkQ6jVAgMBAAECggEACruNxmhbDm2U9Iy2iiXzEZQYIDrNPmaDBQYSQyoG22G5\\nR8zn+lrf+huATjNW/nwfA1XOdkpL/qGoDdR1em3pczeXsUL3yMwPRfSte38IWeFW\\n+9pDn/KEenBO3HCO6uYSoHxWcalm7c5v4uXE1O5ENeLHzTI5uaS6HPwqJxBBx6yX\\n94Ym2AQr+aBtRqXRVlRK3AktXVfvgeCm4ahHKy+jWnlU9D6YzbwBa+bW9OVKOS8J\\nSlKRiZB+UsZwfPBsgcpDpJ4z0cI4HZaI/vx31ng8Zs+3UJ9tfon2+BtPA9Mna6R/\\n1kHHceSF//nULAQqbiQp4bnC0v8p3GSZDvnOYQoNZQKBgQDEJBEChMzuxK+SOWx/\\ndZaa7ZWCCiThI+JMTiEG/Qo4sykK4M8Q2KugbsxJZ4/H029XxvTrfeDUhUlheLW7\\nwD13GAwqG9AGihCte3Fue1XO/gV9Lvvm1CxWqSg6EOFamGXYIPrVnDHC5aG8Fb5y\\nTkiiOW9iGGDY2+GUTBdAgXbnDwKBgQC5hDIaYcV2MB7h4PsXfXPS+W/fIdcd5EXe\\nKmUPX445zCadK6Jx9aYymJdw5HtgUOGKejle3qzupCw/lomvaOY18iuKW5BkWfg+\\nhfmpulpnj723/vOyLKP2KXFyXJoWA75V8oIpsHcFH6USQpCfECTl89jU1BcYXYdo\\nldinvowR2wKBgQCKqFyGBU/Cs7TSkFnNOVmAqNh6l6U+q9l8y/a5NAUX1D/9erOn\\nWyTpQ6qTcezI/QXHbdUS7WgVlSwtBeKjmeFZ4dwnoIXNOalUmuGzkuk0bYt/1ckq\\ng2/cy7SuZ+SH4RiOU7I/dC4Rc7iEeHKr5/+c/zFojYdZhwfPiIMfjOZ7rQKBgQCw\\nf2vnm6Nw2UFYZ2KcK5fZXcUohZqS7s3mG3GAmcnHhUoreAsZ3rsbIf/awRX8QZcC\\n11vjvXjLplgOu1sNDoEPS/JOtOSABPTgDzjDWO+P3bqC5kXV+xCXL0CmrCFQ1ojs\\nXkemACSMNFopMDlFi+d++2sMuSer37fnMcEpfmjmxwKBgQChONuFN5+wK8Q/xFuw\\nOnOwvgVcrgvkgaMp5zkkO86wHVCJ0Pu9rkRzvRYknORl1qvPnY1xh3WNrYZNeWYr\\n3+AbenLDX+4833uqjwjld0QwRZOQfcvggQzFoFDguaihldDK1LVO6lXCY94GSXTD\\naB6xR9oT0kl8a/lcEwFu9bVVfA==\\n-----END PRIVATE KEY-----`;\n// ************************************************\n\n// 1. Cria o Cabeçalho do JWT\nconst header = { alg: 'RS256', typ: 'JWT' };\nconst encodedHeader = Buffer.from(JSON.stringify(header)).toString('base64url');\n\n// 2. Cria o Corpo (Payload) do JWT\nconst nowInSeconds = Math.floor(Date.now() / 1000);\nconst payload = {\n  iss: client_email,\n  scope: 'https://www.googleapis.com/auth/identitytoolkit',\n  aud: 'https://oauth2.googleapis.com/token',\n  exp: nowInSeconds + 3600, // Expira em 1 hora\n  iat: nowInSeconds\n};\nconst encodedPayload = Buffer.from(JSON.stringify(payload)).toString('base64url');\n\n// 3. Assina o JWT com a chave privada\nconst dataToSign = `${encodedHeader}.${encodedPayload}`;\nconst signer = crypto.createSign('RSA-SHA256');\nsigner.update(dataToSign);\nconst signature = signer.sign(private_key, 'base64url');\n\n// 4. Monta o JWT final\nconst signedJwt = `${dataToSign}.${signature}`;\n\n// Retorna o resultado\nreturn [{\n  json: {\n    jwt: signedJwt\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0edb06c9-adfa-441a-a199-ff5b98f73360",
+      "name": "Gerar JWT Assinado"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "grant_type",
+              "value": "urn:ietf:params:oauth:grant-type:jwt-bearer"
+            },
+            {
+              "name": "assertion",
+              "value": "={{ $json.jwt }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "40afdd5d-475b-49cd-bef5-b554785e42b4",
+      "name": "Obter Token de Acesso",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        208,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=AIzaSyA-tntiH_1ZjHtZEQhx8zkS45S2Gi_XsR8",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $node[\"Obter Token de Acesso\"].json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"email\": \"{{ $('Purchase Status Switch').item.json.data.buyer.email }}\"\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 50,
+              "batchInterval": 1000
+            }
+          },
+          "allowUnauthorizedCerts": false,
+          "lowercaseHeaders": true,
+          "redirect": {},
+          "response": {},
+          "pagination": {},
+          "proxy": "",
+          "timeout": 10000
+        }
+      },
+      "name": "Buscar Usuário por Email",
+      "position": [
+        416,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "id": "efd97604-5b27-4504-adaa-c24cec713208",
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5063ed9d-5c14-4234-a9e4-65e18a8ec837",
+              "leftValue": "={{ $node[\"Buscar Usuário por Email\"].json.users.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "name": "Usuário Existe?",
+      "position": [
+        608,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "id": "6182207d-ddce-4832-ab9f-984807a905b6",
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIzaSyA-tntiH_1ZjHtZEQhx8zkS45S2Gi_XsR8",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $node[\"Obter Token de Acesso\"].json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"email\": \"{{ $node[\"Hotmart Trigger\"].json.data.buyer.email }}\",\n  \"returnSecureToken\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        112
+      ],
+      "id": "41b6aa8e-1f9e-4f90-aceb-ed323ae94ad1",
+      "name": "Criar Usuário"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Requer a biblioteca de criptografia interna do Node.js\nconst crypto = require('crypto');\n\n// ****** DADOS CORRIGIDOS DA SUA CHAVE DE SERVIÇO ******\nconst client_email = \"firebase-adminsdk-fbsvc@resilience-hub-m8bdt.iam.gserviceaccount.com\";\nconst private_key = `-----BEGIN PRIVATE KEY-----\\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQCOI1lG2Sm/KU1D\\nWRY3gKMd82dN8hvPpi8tEs3FL4BQ5a6ckh7bI36uD5UQtjL6UMInAbzwnOLhsro6\\nhl0J/nuyifwXhTjcniMtrTiCrjRBRQDRJND8mnj1AEjV7sVmso27jpcD9Ga4F04H\\nY+FOuF59p/T9ggdsAiOzY6R/jOjKIYZ6fFOcTnWvrrn/JZblGGrA4DnPZmP2Fw0H\\n3DOSooglzyf1neY7HLGIbBSLhVp9tisMqm3giztmit+cz/r3KjoV8+WWvQrAtGQs\\nqLqk9PfmDdpYd4N12Cs99+9oFGxrYpflfTrrPIBIudrYfz4vOjm8Qrp3E/0z/d1A\\nnBQkQ6jVAgMBAAECggEACruNxmhbDm2U9Iy2iiXzEZQYIDrNPmaDBQYSQyoG22G5\\nR8zn+lrf+huATjNW/nwfA1XOdkpL/qGoDdR1em3pczeXsUL3yMwPRfSte38IWeFW\\n+9pDn/KEenBO3HCO6uYSoHxWcalm7c5v4uXE1O5ENeLHzTI5uaS6HPwqJxBBx6yX\\n94Ym2AQr+aBtRqXRVlRK3AktXVfvgeCm4ahHKy+jWnlU9D6YzbwBa+bW9OVKOS8J\\nSlKRiZB+UsZwfPBsgcpDpJ4z0cI4HZaI/vx31ng8Zs+3UJ9tfon2+BtPA9Mna6R/\\n1kHHceSF//nULAQqbiQp4bnC0v8p3GSZDvnOYQoNZQKBgQDEJBEChMzuxK+SOWx/\\ndZaa7ZWCCiThI+JMTiEG/Qo4sykK4M8Q2KugbsxJZ4/H029XxvTrfeDUhUlheLW7\\nwD13GAwqG9AGihCte3Fue1XO/gV9Lvvm1CxWqSg6EOFamGXYIPrVnDHC5aG8Fb5y\\nTkiiOW9iGGDY2+GUTBdAgXbnDwKBgQC5hDIaYcV2MB7h4PsXfXPS+W/fIdcd5EXe\\nKmUPX445zCadK6Jx9aYymJdw5HtgUOGKejle3qzupCw/lomvaOY18iuKW5BkWfg+\\nhfmpulpnj723/vOyLKP2KXFyXJoWA75V8oIpsHcFH6USQpCfECTl89jU1BcYXYdo\\nldinvowR2wKBgQCKqFyGBU/Cs7TSkFnNOVmAqNh6l6U+q9l8y/a5NAUX1D/9erOn\\nWyTpQ6qTcezI/QXHbdUS7WgVlSwtBeKjmeFZ4dwnoIXNOalUmuGzkuk0bYt/1ckq\\ng2/cy7SuZ+SH4RiOU7I/dC4Rc7iEeHKr5/+c/zFojYdZhwfPiIMfjOZ7rQKBgQCw\\nf2vnm6Nw2UFYZ2KcK5fZXcUohZqS7s3mG3GAmcnHhUoreAsZ3rsbIf/awRX8QZcC\\n11vjvXjLplgOu1sNDoEPS/JOtOSABPTgDzjDWO+P3bqC5kXV+xCXL0CmrCFQ1ojs\\nXkemACSMNFopMDlFi+d++2sMuSer37fnMcEpfmjmxwKBgQChONuFN5+wK8Q/xFuw\\nOnOwvgVcrgvkgaMp5zkkO86wHVCJ0Pu9rkRzvRYknORl1qvPnY1xh3WNrYZNeWYr\\n3+AbenLDX+4833uqjwjld0QwRZOQfcvggQzFoFDguaihldDK1LVO6lXCY94GSXTD\\naB6xR9oT0kl8a/lcEwFu9bVVfA==\\n-----END PRIVATE KEY-----`;\n// ************************************************\n\n// 1. Cria o Cabeçalho do JWT\nconst header = { alg: 'RS256', typ: 'JWT' };\nconst encodedHeader = Buffer.from(JSON.stringify(header)).toString('base64url');\n\n// 2. Cria o Corpo (Payload) do JWT\nconst nowInSeconds = Math.floor(Date.now() / 1000);\nconst payload = {\n  iss: client_email,\n  scope: 'https://www.googleapis.com/auth/identitytoolkit',\n  aud: 'https://oauth2.googleapis.com/token',\n  exp: nowInSeconds + 3600, // Expira em 1 hora\n  iat: nowInSeconds\n};\nconst encodedPayload = Buffer.from(JSON.stringify(payload)).toString('base64url');\n\n// 3. Assina o JWT com a chave privada\nconst dataToSign = `${encodedHeader}.${encodedPayload}`;\nconst signer = crypto.createSign('RSA-SHA256');\nsigner.update(dataToSign);\nconst signature = signer.sign(private_key, 'base64url');\n\n// 4. Monta o JWT final\nconst signedJwt = `${dataToSign}.${signature}`;\n\n// Retorna o resultado\nreturn [{\n  json: {\n    jwt: signedJwt\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        304
+      ],
+      "id": "2c8257ad-47de-4afe-b178-3da06a72144c",
+      "name": "Gerar JWT Assinado1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://oauth2.googleapis.com/token",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "grant_type",
+              "value": "urn:ietf:params:oauth:grant-type:jwt-bearer"
+            },
+            {
+              "name": "assertion",
+              "value": "={{ $json.jwt }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ff42210e-e5f3-4e7a-8350-c1ccab100c37",
+      "name": "Obter Token de Acesso1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        208,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=AIzaSyA-tntiH_1ZjHtZEQhx8zkS45S2Gi_XsR8",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $node[\"Obter Token de Acesso1\"].json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"email\": \"{{ $('Purchase Status Switch').item.json.data.buyer.email }}\"\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 50,
+              "batchInterval": 1000
+            }
+          },
+          "allowUnauthorizedCerts": false,
+          "lowercaseHeaders": true,
+          "redirect": {},
+          "response": {},
+          "pagination": {},
+          "proxy": "",
+          "timeout": 10000
+        }
+      },
+      "name": "Buscar Usuário por Email1",
+      "position": [
+        416,
+        304
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "id": "1cb6ec35-78b0-45b5-bde4-a538ff12b0eb",
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5063ed9d-5c14-4234-a9e4-65e18a8ec837",
+              "leftValue": "={{ $node[\"Buscar Usuário por Email1\"].json.users.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "name": "Usuário Existe?1",
+      "position": [
+        608,
+        304
+      ],
+      "type": "n8n-nodes-base.if",
+      "id": "5b7032ea-258d-4e95-9b54-ccf833ddea17",
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://identitytoolkit.googleapis.com/v1/accounts:update?key=AIzaSyA-tntiH_1ZjHtZEQhx8zkS45S2Gi_XsR8",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $node[\"Obter Token de Acesso1\"].json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"localId\": \"{{ $node[\"Buscar Usuário por Email1\"].json.users[0].localId }}\",\n  \"customAttributes\": \"{\\\"hotmartAccess\\\":false}\"\n}",
+        "options": {
+          "allowUnauthorizedCerts": false,
+          "lowercaseHeaders": true,
+          "redirect": {},
+          "response": {},
+          "pagination": {},
+          "proxy": "",
+          "timeout": 10000
+        }
+      },
+      "name": "Remover Permissão",
+      "position": [
+        1024,
+        304
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "id": "0876cea2-bac8-4228-a400-3230df0bd167",
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        0,
+        496
+      ],
+      "id": "f4fcb8bd-3870-48cd-9722-e72344c134c7",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "111557c1-c335-4446-9df3-10fc3c76fba3",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=AIzaSyA-tntiH_1ZjHtZEQhx8zkS45S2Gi_XsR8",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"requestType\": \"PASSWORD_RESET\",\n  \"email\": \"{{ $node[\"Criar Usuário\"].json.email }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        896,
+        -224
+      ],
+      "id": "c0be44cc-94d7-4679-88cd-1d39b9570127",
+      "name": "Enviar E-mail de Criação de Senha"
+    }
+  ],
+  "connections": {
+    "Hotmart Trigger": {
+      "main": [
+        [
+          {
+            "node": "Purchase Status Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Purchase Status Switch": {
+      "main": [
+        [
+          {
+            "node": "Gerar JWT Assinado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gerar JWT Assinado1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gerar JWT Assinado": {
+      "main": [
+        [
+          {
+            "node": "Obter Token de Acesso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obter Token de Acesso": {
+      "main": [
+        [
+          {
+            "node": "Buscar Usuário por Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Usuário por Email": {
+      "main": [
+        [
+          {
+            "node": "Usuário Existe?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Usuário Existe?": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Criar Usuário",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Criar Usuário": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Gerar JWT Assinado1": {
+      "main": [
+        [
+          {
+            "node": "Obter Token de Acesso1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obter Token de Acesso1": {
+      "main": [
+        [
+          {
+            "node": "Buscar Usuário por Email1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Usuário por Email1": {
+      "main": [
+        [
+          {
+            "node": "Usuário Existe?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Usuário Existe?1": {
+      "main": [
+        [
+          {
+            "node": "Remover Permissão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Definir Permissão",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar E-mail de Criação de Senha": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": {
+    "node:Hotmart Trigger": {
+      "webhookId": "manual-1763827597173",
+      "webhookUrl": "https://task-dev-01-n8n.8ypyjm.easypanel.host/webhook/68df91e2-f3b7-44b1-a3cc-a8175bf38225/hotmart",
+      "webhookEvent": "*"
+    }
+  },
+  "meta": null,
+  "pinData": {
+    "Hotmart Trigger": [
+      {
+        "json": {
+          "data": {
+            "product": {
+              "support_email": "",
+              "has_co_production": true,
+              "name": "Terap(IA) - Seu conselheiro na palma da mão",
+              "warranty_date": "2025-11-21T00:00:00Z",
+              "is_physical_product": false,
+              "id": 6128655,
+              "ucode": "e85d654b-ffff-4798-ab97-4f11f29b554a"
+            },
+            "commissions": [
+              {
+                "currency_value": "BRL",
+                "source": "MARKETPLACE",
+                "value": 0.2
+              },
+              {
+                "currency_value": "BRL",
+                "source": "COPRODUCER",
+                "value": 0
+              }
+            ],
+            "purchase": {
+              "original_offer_price": {
+                "currency_value": "BRL",
+                "value": 1
+              },
+              "recurrence_number": 1,
+              "subscription_anticipation_purchase": false,
+              "checkout_country": {
+                "iso": "BR",
+                "name": "Brasil"
+              },
+              "order_bump": {
+                "is_order_bump": false
+              },
+              "approved_date": 1763099115000,
+              "offer": {
+                "code": "qyx8z3lt",
+                "description": "APENAS TESTE - APAGAR"
+              },
+              "is_funnel": false,
+              "order_date": 1763099082000,
+              "date_next_charge": 1794657600000,
+              "price": {
+                "currency_value": "BRL",
+                "value": 1
+              },
+              "payment": {
+                "pix_qrcode": "https://customer-local-latam.ebanx.com/pix/checkout?hash=6916c1caa778c08be6ba6dac222a5e20aa4d8352d6125163",
+                "pix_expiration_date": 1763271883000,
+                "installments_number": 1,
+                "type": "PIX_AUTOMATIC",
+                "pix_code": "00020101021226740014br.gov.bcb.pix2552pix.ebanx.com/qr/v2/035E0C032E5B4E5A3EDAF86053C9055C5204000053039865802BR5924Launch Pad Tecnologia Se6014BELO HORIZONTE62070503***80720014br.gov.bcb.pix2550pix.ebanx.com/rec/82B23599059D14E49645CD030BC26B9363049891"
+              },
+              "full_price": {
+                "currency_value": "BRL",
+                "value": 1
+              },
+              "business_model": "I",
+              "invoice_by": "HOTMART",
+              "transaction": "HP2068684117",
+              "status": "APPROVED"
+            },
+            "affiliates": [
+              {
+                "affiliate_code": "",
+                "name": ""
+              }
+            ],
+            "producer": {
+              "legal_nature": "Pessoa Jurídica",
+              "document": "44571760000124",
+              "name": "Luiz Marcelo"
+            },
+            "subscription": {
+              "subscriber": {
+                "code": "VCGFLX03"
+              },
+              "plan": {
+                "name": "TESTE",
+                "id": 1195844
+              },
+              "status": "ACTIVE"
+            },
+            "buyer": {
+              "checkout_phone_code": "41",
+              "address": {
+                "zipcode": "83.824-058",
+                "country": "Brasil",
+                "number": "184",
+                "address": "Rua Pombas",
+                "city": "Fazenda Rio Grande",
+                "state": "PR",
+                "neighborhood": "Gralha Azul",
+                "complement": "",
+                "country_iso": "BR"
+              },
+              "document": "13527893962",
+              "name": "Edson kauê",
+              "last_name": "kauê",
+              "checkout_phone": "41997881335",
+              "first_name": "Edson",
+              "email": "heloa.kaue598@gmail.com",
+              "document_type": "CPF"
+            }
+          },
+          "id": "fe202752-dd37-4178-aece-7f95fd5d1018",
+          "creation_date": 1763099128292,
+          "event": "PURCHASE_APPROVED",
+          "version": "2.0.0",
+          "eventName": "Compra Aprovada",
+          "eventType": "PURCHASE_APPROVED",
+          "eventCategory": "purchase",
+          "receivedAt": "2025-11-14T05:45:29.442Z",
+          "isSubscription": true,
+          "metadata": {
+            "hottok": "KPiijPABJaiFr4zX4n7sATwYF7Blbg080d4530-4fef-4f63-b16e-048656ed4f72",
+            "headers": {
+              "host": "task-dev-01-n8n.8ypyjm.easypanel.host",
+              "user-agent": "Jodd HTTP",
+              "content-length": "2218",
+              "content-type": "application/json",
+              "x-forwarded-for": "44.210.79.39",
+              "x-forwarded-host": "task-dev-01-n8n.8ypyjm.easypanel.host",
+              "x-forwarded-port": "443",
+              "x-forwarded-proto": "https",
+              "x-forwarded-server": "552a84b66258",
+              "x-hotmart-hottok": "KPiijPABJaiFr4zX4n7sATwYF7Blbg080d4530-4fef-4f63-b16e-048656ed4f72",
+              "x-real-ip": "44.210.79.39",
+              "accept-encoding": "gzip"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "versionId": "dc3bcfa2-0d38-4a86-bc8b-b342dde017f2",
+  "triggerCount": 1,
+  "tags": [],
+  "shared": [
+    {
+      "createdAt": "2025-11-12T02:40:57.161Z",
+      "updatedAt": "2025-11-12T02:40:57.161Z",
+      "role": "workflow:owner",
+      "workflowId": "9DR8ChMm8U8MmRxd",
+      "projectId": "iFAkLNYTWjS24GpT",
+      "project": {
+        "createdAt": "2025-11-11T21:36:23.632Z",
+        "updatedAt": "2025-11-11T21:37:31.316Z",
+        "id": "iFAkLNYTWjS24GpT",
+        "name": "Luiz M <suportetaskai@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "createdAt": "2025-11-12T02:29:45.101Z",
+  "updatedAt": "2025-11-12T02:29:45.099Z",
+  "id": "QmFOHyvHXeURHpL1",
+  "name": "OpenAi - Luis Milhas",
+  "data": {
+    "apiKey": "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"
+  },
+  "type": "openAiApi",
+  "isManaged": false
+}

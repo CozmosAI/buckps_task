@@ -1,0 +1,11 @@
+{
+  "createdAt": "2025-11-12T02:58:50.822Z",
+  "updatedAt": "2025-11-12T02:58:50.821Z",
+  "id": "HQfO50QkQLGEuuge",
+  "name": "SerpApi Tulio -  Captação",
+  "data": {
+    "apiKey": "2ca411e0c96225ad6daf0f74e4629bd016bdd6ebc819bcb2e1e500e5fe5e9c56"
+  },
+  "type": "serpApi",
+  "isManaged": false
+}

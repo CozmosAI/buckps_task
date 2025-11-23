@@ -1,0 +1,13 @@
+{
+  "createdAt": "2025-11-12T02:59:51.330Z",
+  "updatedAt": "2025-11-19T04:59:51.057Z",
+  "id": "3dh1JfXAIPdStNv9",
+  "name": "Google Sheets account",
+  "data": {
+    "clientId": "54974726884-8gedk7mt7p06j89sk20tjmvmeh07c1r9.apps.googleusercontent.com",
+    "clientSecret": "54974726884-8gedk7mt7p06j89sk20tjmvmeh07c1r9.apps.googleusercontent.com",
+    "csrfSecret": "wtP4bdPQ2_x6USYtaM00P90A"
+  },
+  "type": "googleSheetsOAuth2Api",
+  "isManaged": false
+}

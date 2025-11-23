@@ -1,0 +1,11 @@
+{
+  "createdAt": "2025-11-12T02:56:39.436Z",
+  "updatedAt": "2025-11-12T02:56:39.435Z",
+  "id": "XIZI1EUa75CI8xdX",
+  "name": "SerpApi (Luiz - Haux)",
+  "data": {
+    "apiKey": "8ba8ed9fce50b25cacc8378ba96acbc1adbfe5f690f45117f5443a564813ec89"
+  },
+  "type": "serpApi",
+  "isManaged": false
+}

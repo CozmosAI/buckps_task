@@ -1,0 +1,23 @@
+{
+  "createdAt": "2025-11-21T06:59:41.420Z",
+  "updatedAt": "2025-11-21T07:00:20.971Z",
+  "id": "g0tmUTKxtAwO8dof",
+  "name": "Google Calendar (Ed)",
+  "data": {
+    "clientId": "422687619452-rc1t1dut43fgn5efn79dlek2c08evj27.apps.googleusercontent.com",
+    "clientSecret": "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",
+    "oauthTokenData": {
+      "access_token": "ya29.a0ATi6K2sD-3LW_fA2TGWFzVE_EwZk7ZuC-ekRY_IqQjAvImQLDi-ogWGhy-o4f3M2h2Nl0GEvpjtZhqA8J5Ai0HI2i54AA713rjob4UXz1rcDBdLp6VCG6LKrhF27MmpjDIGfLDw4YNjFwradStuFemmYvFx-7JofK-bJhD9rqW5_nF3DxYrgKLnX6Tg8__kQIOivJWsaCgYKAUcSARUSFQHGX2MigA4bsq2UCCbXSc0uiZ-1nA0206",
+      "expires_in": 3599,
+      "refresh_token": "1//0h0FRx97EQcmGCgYIARAAGBESNwF-L9IrgC0A6KJFv9AU0w5Nh12z_bC2qGIlzXNfB6Tygc1GCxdfYn3IHVaa-42YHHIJ6FQMbEE",
+      "scope": "https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar",
+      "token_type": "Bearer",
+      "refresh_token_expires_in": 604799,
+      "callbackQueryString": {
+        "scope": "https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar"
+      }
+    }
+  },
+  "type": "googleCalendarOAuth2Api",
+  "isManaged": false
+}

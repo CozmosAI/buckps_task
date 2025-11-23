@@ -1,0 +1,17 @@
+{
+  "createdAt": "2025-11-12T03:32:14.267Z",
+  "updatedAt": "2025-11-12T03:34:12.693Z",
+  "id": "hZB1G7Odpv5ghnhL",
+  "name": "GitHub account",
+  "data": {
+    "clientId": "Ov23lioU7zbc0adag0fi",
+    "clientSecret": "4c6933f35e2056410029f676881fa11d7d5700d4",
+    "oauthTokenData": {
+      "access_token": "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",
+      "token_type": "bearer",
+      "scope": "admin:org,admin:org_hook,admin:repo_hook,delete:packages,gist,notifications,repo,user,workflow,write:packages"
+    }
+  },
+  "type": "githubOAuth2Api",
+  "isManaged": false
+}
